@@ -517,7 +517,8 @@ window.__store = store;
 def write_popup_smoke():
     import re as _re
     phtml = io.open(os.path.join(ROOT, "popup", "popup.html"), encoding="utf-8").read()
-    pcss = io.open(os.path.join(ROOT, "popup", "popup.css"), encoding="utf-8").read()
+    pcss = "".join(io.open(os.path.join(ROOT, "popup", f), encoding="utf-8").read()
+                   for f in ("tokens.css", "popup.css"))
     pjs = io.open(os.path.join(ROOT, "popup", "popup.js"), encoding="utf-8").read()
     body = _re.search(r"<body>(.*)</body>", phtml, _re.S).group(1)
     body = body.replace('<script src="popup.js"></script>', "")

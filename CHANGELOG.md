@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.1.97 — testing build
+
+### Changed
+
+- **A warmer look for the popup and the setup page.** Warm off-white and
+  charcoal replace the cool greys, and the accent is the indigo from the
+  toolbar icon rather than Facebook's own blue. Settings sit in rounded cards
+  instead of bordered boxes, and headings are in sentence case instead of
+  small capitals. The hidden-posts count is larger, the descriptions are a
+  size bigger, and the icon now heads the popup. No setting has been renamed
+  or changed what it does.
+- **Every setting fits without scrolling.** The popup is wider, with the
+  hidden-posts count across the top and two even columns below: what to hide
+  and your lists on the left, feed sections and browsing options on the
+  right. On a phone, where the popup fills the screen, it stays one column
+  sized to the screen, with your lists at the end.
+- **Easier to read and to use by keyboard.** Every text colour meets the
+  WCAG AA contrast level in light and dark mode. A switch that is off is now
+  clearly visible against its card, which the old pale grey was not. Every
+  control shows a focus ring, and animations are skipped when the system
+  asks for reduced motion.
+- Both pages share one set of colours and sizes, so they can't drift apart.
+  The "Show" placeholder and the "This is an ad" buttons are unchanged, since
+  they sit inside Facebook and follow its light or dark theme.
+
 ## 1.1.96
 
 ### Fixed

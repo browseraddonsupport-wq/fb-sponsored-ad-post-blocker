@@ -1,0 +1,81 @@
+/* Design tokens shared by the popup and the setup page. Every colour, size,
+   gap, corner and shadow either page uses comes from here, so the two cannot
+   drift apart. The in-feed placeholder and buttons (content.css) do not use
+   these on purpose: they sit inside Facebook and follow its theme.
+
+   Warm paper neutrals instead of cool grey, and the indigo from the toolbar
+   icon instead of Facebook's blue, so the popup reads as its own thing. Text
+   pairs meet WCAG AA (4.5:1) in both themes; the switch track meets 3:1 against
+   its card, which the old grey track did not. */
+:root {
+  color-scheme: light dark;
+
+  --bg: #f7f4ef;
+  --surface: #ffffff;
+  --surface-sunk: #f2ede6;
+  --line: #e8e1d7;
+  --text: #2b2622;
+  --muted: #6b625a;
+  --accent: #2f5fe0;
+  --accent-strong: #2650c4;
+  --accent-wash: rgba(47, 95, 224, 0.09);
+  --on-accent: #ffffff;
+  --track-off: #9a8f84;
+  --thumb: #ffffff;
+  --warn-bg: #fdf1dc;
+  --warn-line: #f0d29a;
+  --warn-text: #5c4210;
+  --shadow: 0 1px 2px rgba(64, 44, 20, 0.06), 0 2px 10px rgba(64, 44, 20, 0.05);
+  --focus-ring: 0 0 0 3px rgba(47, 95, 224, 0.35);
+
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-lg: 15px;
+  --fs-xl: 22px;
+  --fs-stat: 30px;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 28px;
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-pill: 999px;
+
+  --ease: 160ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1a18;
+    --surface: #272421;
+    --surface-sunk: #312d2a;
+    --line: #3a3532;
+    --text: #efe9e3;
+    --muted: #b0a69c;
+    --accent: #8aa6ff;
+    --accent-strong: #a6bbff;
+    --accent-wash: rgba(138, 166, 255, 0.14);
+    --on-accent: #10172e;
+    --track-off: #847a72;
+    --thumb: #f4efe9;
+    --warn-bg: #3a2f1a;
+    --warn-line: #6b5426;
+    --warn-text: #f3dcae;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 10px rgba(0, 0, 0, 0.2);
+    --focus-ring: 0 0 0 3px rgba(138, 166, 255, 0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ease: 0s linear;
+  }
+}

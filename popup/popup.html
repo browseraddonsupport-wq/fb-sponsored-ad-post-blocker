@@ -2,11 +2,24 @@
 <html>
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>F.B. Sponsored/Ad Post Blocker</title>
+    <link rel="stylesheet" href="tokens.css" />
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
+    <!-- The toolbar icon, inline: the Chromium package ships PNG icons only, so
+         an <img> pointing at icon.svg would be broken there. -->
     <header>
+      <svg class="logo" viewBox="0 0 128 128" aria-hidden="true">
+        <rect width="128" height="128" rx="28" fill="#2F5FE0"/>
+        <rect x="24" y="30" width="80" height="60" rx="10" fill="#FFFFFF"/>
+        <circle cx="40" cy="46" r="8" fill="#D7E0FA"/>
+        <rect x="54" y="41" width="34" height="6" rx="3" fill="#C3D0F7"/>
+        <rect x="32" y="66" width="64" height="6" rx="3" fill="#E4E9FB"/>
+        <circle cx="96" cy="92" r="22" fill="#EF4056" stroke="#FFFFFF" stroke-width="6"/>
+        <rect x="82" y="89" width="28" height="6" rx="3" fill="#FFFFFF" transform="rotate(45 96 92)"/>
+      </svg>
       <h1>F.B. Sponsored/Ad Post Blocker</h1>
     </header>
 
@@ -22,15 +35,21 @@
       <button type="button" id="grantAccess">Allow on facebook.com</button>
     </section>
 
-    <section class="count-row">
+    <section class="stat">
       <span class="count" id="count">0</span>
       <span class="count-label">posts hidden on this tab</span>
+      <p id="notFacebook" class="not-facebook" hidden>
+        Open Facebook to see how many posts are hidden. Your settings apply
+        everywhere.
+      </p>
     </section>
 
-    <p id="notFacebook" class="not-facebook" hidden>
-      Open Facebook to see how many posts are hidden. Your settings apply
-      everywhere.
-    </p>
+    <!-- Two columns, so every switch fits inside the 600px a browser allows a
+         popup without scrolling. Five switches and the lists on the left,
+         three and two on the right, which comes out within a few pixels of
+         even. One column on a phone; see popup.css. -->
+    <div class="columns">
+    <div class="col">
 
     <h2>What to hide</h2>
     <section class="group">
@@ -76,10 +95,34 @@
       </label>
     </section>
 
+    <!-- The two page lists. Most people never type into them - the buttons on
+         the page fill them in - so they are folded away rather than greeting
+         everyone with two empty boxes. -->
+    <details class="lists" id="lists">
+      <summary>Your lists <span class="list-count" id="listCount"></span></summary>
+      <!-- The named-page escape hatch. The shape rule cannot tell a Page you
+           follow posting a link from an advertiser posting one when Facebook
+           serves neither a timestamp nor a permalink, so the fix for a page you
+           lost is to name it here. -->
+      <label class="list">
+        <span class="name">Always show these Pages</span>
+        <textarea id="keepPages" rows="2" placeholder="PageName"></textarea>
+        <span class="desc">Filled in by "This is NOT an ad", "Not an ad" and "Always show". One per line, as in the Page's address.</span>
+      </label>
+      <label class="list">
+        <span class="name">Always treat these Pages as ads</span>
+        <textarea id="adPages" rows="2" placeholder="PageName"></textarea>
+        <span class="desc">Filled in by "This is an ad". Their posts are hidden when they link off Facebook.</span>
+      </label>
+    </details>
+    </div>
+
+    <div class="col">
+
     <!-- Not ads, so off by default; people asked to be able to switch these
          off. Desktop only for now: the phone site is built differently and
          none of the three has been measured there. -->
-    <h2>Feed sections <span class="h2-note">on a computer</span></h2>
+    <h2>Feed sections <span class="tag">on a computer</span></h2>
     <section class="group">
       <label class="switch-row">
         <span class="text">
@@ -121,27 +164,8 @@
         <input type="checkbox" class="switch" id="placeholderMode" />
       </label>
     </section>
-
-    <!-- The two page lists. Most people never type into them - the buttons on
-         the page fill them in - so they are folded away rather than greeting
-         everyone with two empty boxes. -->
-    <details class="lists" id="lists">
-      <summary>Your lists <span class="list-count" id="listCount"></span></summary>
-      <!-- The named-page escape hatch. The shape rule cannot tell a Page you
-           follow posting a link from an advertiser posting one when Facebook
-           serves neither a timestamp nor a permalink, so the fix for a page you
-           lost is to name it here. -->
-      <label class="list">
-        <span class="name">Always show these Pages</span>
-        <textarea id="keepPages" rows="2" placeholder="PageName"></textarea>
-        <span class="desc">Filled in by "This is NOT an ad", "Not an ad" and "Always show". One per line, as in the Page's address.</span>
-      </label>
-      <label class="list">
-        <span class="name">Always treat these Pages as ads</span>
-        <textarea id="adPages" rows="2" placeholder="PageName"></textarea>
-        <span class="desc">Filled in by "This is an ad". Their posts are hidden when they link off Facebook.</span>
-      </label>
-    </details>
+    </div>
+    </div>
 
     <!-- Android has no devtools, so this is the only way to see what the
          extension is actually doing on a phone. Collapsed by default: it is

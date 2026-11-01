@@ -1,142 +1,228 @@
-:root {
-  --text: #1c1e21;
-  --muted: #65676b;
-  --faint: #8a8d91;
-  --bg: #ffffff;
-  --panel: #f0f2f5;
-  --line: #e4e6eb;
-  --accent: #1877f2;
-  --accent-hover: #166fe5;
-  --track-off: #ccd0d5;
-  --warn-bg: #fff3cd;
-  --warn-line: #ffe08a;
-}
+/* Values come from tokens.css; nothing here names a colour or a size of its
+   own except the switch geometry, which is the switch. */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #e4e6eb;
-    --muted: #b0b3b8;
-    --faint: #8a8d91;
-    --bg: #242526;
-    --panel: #3a3b3c;
-    --line: #3e4042;
-    --accent: #2d88ff;
-    --accent-hover: #4a98ff;
-    --track-off: #5a5c5e;
-    --warn-bg: #4a3f1a;
-    --warn-line: #7a6522;
-  }
-}
-
+/* Wide rather than tall: two columns keep every switch inside the 600px a
+   browser allows a popup, where one column needed a scroll. */
 body {
-  width: 300px;
+  width: 640px;
   margin: 0;
-  padding: 14px 16px 12px;
-  font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  padding: 14px var(--s4) 10px;
+  font-family: var(--font);
+  font-size: var(--fs-md);
   color: var(--text);
   background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--s3);
+}
+
+.logo {
+  flex: none;
+  width: 26px;
+  height: 26px;
 }
 
 h1 {
-  font-size: 14px;
-  font-weight: 600;
-  margin: 0 0 10px;
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: 650;
+  letter-spacing: -0.01em;
 }
 
+/* The title toggles the Diagnostics panel on three taps. Cursor only - no
+   visible affordance, because the panel is not meant to invite exploration. */
+header h1 {
+  cursor: default;
+  user-select: none;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s4);
+}
+
+/* Columns stretch to the taller one, and the shorter one's cards take up the
+   difference, so the cards' bottom edges line up whatever font the browser
+   draws with. */
+.col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.col > .group {
+  flex: 1 0 auto;
+}
+
+.col > h2:first-child {
+  margin-top: var(--s4);
+}
+
+/* Firefox on Android opens the popup as a full page, where 640px is wider
+   than the screen. Keyed to the pointer rather than the width, because a
+   desktop popup sizes itself from its content and a width query there would
+   chase its own tail. The columns dissolve into one list, and the page lists
+   go back to the end, where they sat before the popup had columns. */
+@media (hover: none) and (pointer: coarse) {
+  body {
+    width: auto;
+  }
+
+  .columns {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .col {
+    display: contents;
+  }
+
+  .col > h2:first-child {
+    margin-top: var(--s5);
+  }
+
+  #lists {
+    order: 1;
+  }
+}
+
+/* Sentence case and the body colour: a heading that reads as a heading, not
+   a form label. */
 h2 {
-  margin: 14px 0 4px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin: var(--s5) var(--s1) var(--s2);
+  font-size: var(--fs-md);
+  font-weight: 650;
 }
 
-.h2-note {
-  margin-left: 4px;
-  font-weight: 400;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--faint);
+.tag {
+  padding: 1px var(--s2);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--muted);
+  background: var(--surface-sunk);
+  border-radius: var(--r-pill);
 }
 
 /* Deliberately the loudest thing in the popup: while this is showing, the
    extension is doing nothing at all, and every other control is moot. */
 .permission {
-  padding: 10px;
-  margin-bottom: 10px;
+  padding: var(--s3);
+  margin-bottom: var(--s3);
+  color: var(--warn-text);
   background: var(--warn-bg);
   border: 1px solid var(--warn-line);
-  border-radius: 8px;
+  border-radius: var(--r-md);
 }
 
 .permission p {
-  margin: 0 0 8px;
-  font-size: 12px;
-  line-height: 1.4;
+  margin: 0 0 10px;
+  font-size: var(--fs-sm);
+  line-height: 1.45;
 }
 
 .permission button {
   width: 100%;
-  padding: 7px 10px;
+  padding: 9px var(--s3);
   font: inherit;
-  font-size: 13px;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--on-accent);
   background: var(--accent);
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   cursor: pointer;
+  transition: background var(--ease);
 }
 
 .permission button:hover {
-  background: var(--accent-hover);
+  background: var(--accent-strong);
 }
 
-.count-row {
+.permission button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* The one number the popup exists to show, so it gets the most room. */
+.stat {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px;
-  padding: 8px 10px;
-  background: var(--panel);
-  border-radius: 8px;
+  column-gap: var(--s2);
+  padding: 10px var(--s4) var(--s3);
+  background: linear-gradient(135deg, var(--accent-wash), transparent 70%), var(--surface);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow);
 }
 
 .count {
-  font-size: 20px;
+  font-size: var(--fs-stat);
   font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Off Facebook the count is a dash; in accent colour at this size it read as
+   a progress bar. */
+.stat:has(.not-facebook:not([hidden])) .count {
+  color: var(--muted);
 }
 
 .count-label {
-  font-size: 12px;
+  font-size: var(--fs-md);
   color: var(--muted);
 }
 
 .not-facebook {
-  font-size: 12px;
-  line-height: 1.4;
+  flex-basis: 100%;
+  margin: var(--s2) 0 0;
+  font-size: var(--fs-sm);
+  line-height: 1.45;
   color: var(--muted);
-  margin: 8px 0 0;
 }
 
 /* One setting per row: what it is, a line on what it does, and the switch on
    the right where the eye ends up. The whole row is the label, so it is one
-   big target on a phone. */
+   big target on a phone. Rows share a card; the dividers stop short of its
+   edges so the card reads as one object rather than a table. */
 .group {
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow);
 }
 
 .switch-row {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
+  gap: var(--s3);
+  padding: 10px 14px;
   cursor: pointer;
+  transition: background var(--ease);
 }
 
-.switch-row + .switch-row {
+.switch-row:hover {
+  background: var(--surface-sunk);
+}
+
+.switch-row + .switch-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14px;
+  right: 14px;
   border-top: 1px solid var(--line);
 }
 
@@ -147,14 +233,16 @@ h2 {
 
 .name {
   display: block;
-  font-size: 13px;
+  font-size: var(--fs-md);
+  font-weight: 550;
+  line-height: 1.3;
 }
 
 .desc {
   display: block;
-  margin-top: 1px;
-  font-size: 11px;
-  line-height: 1.35;
+  margin-top: 2px;
+  font-size: var(--fs-sm);
+  line-height: 1.4;
   color: var(--muted);
 }
 
@@ -165,13 +253,13 @@ h2 {
   -webkit-appearance: none;
   flex: none;
   position: relative;
-  width: 32px;
-  height: 18px;
+  width: 36px;
+  height: 20px;
   margin: 0;
-  border-radius: 9px;
+  border-radius: var(--r-pill);
   background: var(--track-off);
   cursor: pointer;
-  transition: background 0.15s;
+  transition: background var(--ease);
 }
 
 .switch::after {
@@ -179,11 +267,12 @@ h2 {
   position: absolute;
   top: 2px;
   left: 2px;
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
-  background: #ffffff;
-  transition: transform 0.15s;
+  background: var(--thumb);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  transition: transform var(--ease);
 }
 
 .switch:checked {
@@ -191,60 +280,100 @@ h2 {
 }
 
 .switch:checked::after {
-  transform: translateX(14px);
+  transform: translateX(16px);
 }
 
 .switch:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline: none;
+  box-shadow: var(--focus-ring);
 }
 
+/* Disabled only for the moment before settings load. */
 .switch:disabled {
-  opacity: 0.5;
+  opacity: 0.4;
   cursor: default;
 }
 
-/* The page lists. Folded away: the buttons on the page fill them in, and two
-   empty boxes are not what most people open the popup to see. */
-.lists {
-  margin-top: 12px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
+/* Folded sections: the page lists, and Diagnostics. The browser's triangle is
+   replaced by a chevron on the right, where the switches are. */
+details {
+  margin-top: var(--s3);
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow);
 }
 
-.lists summary {
-  padding: 8px 10px;
-  font-size: 13px;
+summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--s3) 14px;
+  font-weight: 600;
+  list-style: none;
   cursor: pointer;
   user-select: none;
+  border-radius: var(--r-lg);
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin: 0 3px 3px auto;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+  transition: transform var(--ease);
+}
+
+details[open] > summary::after {
+  margin-bottom: -3px;
+  transform: rotate(-135deg);
+}
+
+summary:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
 }
 
 .list-count {
+  font-weight: 400;
   color: var(--muted);
 }
 
 .list {
   display: block;
-  padding: 0 10px 10px;
+  padding: 0 14px 14px;
 }
 
 .list textarea {
   display: block;
   width: 100%;
-  margin-top: 4px;
+  margin-top: 6px;
   box-sizing: border-box;
-  padding: 5px 6px;
+  padding: 7px var(--s2);
   font: inherit;
-  font-size: 12px;
+  font-size: var(--fs-sm);
   color: var(--text);
-  background: var(--bg);
+  background: var(--surface-sunk);
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   resize: vertical;
+  transition: border-color var(--ease), box-shadow var(--ease);
+}
+
+.list textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
 }
 
 .list .desc {
-  margin-top: 3px;
+  margin-top: 5px;
 }
 
 /* The one place a phone user can read what the extension is doing, so it has
@@ -252,46 +381,44 @@ h2 {
    columns aligned, and scrollable rather than wrapping, since a wrapped
    ancestor chain is unreadable. */
 #diagnostics {
-  margin-top: 12px;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   color: var(--muted);
 }
 
-#diagnostics summary {
-  cursor: pointer;
-  user-select: none;
-}
-
 #diagnosticsBody {
-  margin: 8px 0;
-  padding: 8px;
+  margin: 0 14px var(--s2);
+  padding: var(--s2);
   max-height: 260px;
   overflow: auto;
-  background: var(--panel);
-  border-radius: 4px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: var(--surface-sunk);
+  border-radius: var(--r-sm);
+  font-family: var(--mono);
   font-size: 10px;
   line-height: 1.35;
   white-space: pre;
 }
 
 #copyDiagnostics {
-  width: 100%;
-  padding: 6px;
-  font-size: 11px;
+  display: block;
+  width: calc(100% - 28px);
+  margin: 0 14px 14px;
+  padding: 7px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
   cursor: pointer;
 }
 
-footer {
-  margin-top: 12px;
-  font-size: 11px;
-  color: var(--faint);
-  text-align: center;
+#copyDiagnostics:hover {
+  background: var(--accent-wash);
 }
 
-/* The title toggles the Diagnostics panel on three taps. Cursor only - no
-   visible affordance, because the panel is not meant to invite exploration. */
-header h1 {
-  cursor: default;
-  user-select: none;
+footer {
+  margin-top: 10px;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  text-align: center;
 }
