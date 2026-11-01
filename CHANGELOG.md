@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.97 — testing build
+## 1.1.97
 
 ### Changed
 
