@@ -639,6 +639,16 @@ function isMarketplacePage() {
   return MARKETPLACE_PATH_RE.test(currentUrl().pathname);
 }
 
+// Messenger at /messages is a chat, not a feed. A conversation an advertiser
+// starts carries a "Sponsored" label of its own, and a user with only
+// "Sponsored posts" on found the whole message section hidden. Nothing in this
+// file is meant for a chat, so nothing hides there and no marker appears.
+const MESSENGER_PATH_RE = /^\/messages(\/|$)/;
+
+function isMessengerPage() {
+  return MESSENGER_PATH_RE.test(currentUrl().pathname);
+}
+
 function isListingGrid(el) {
   if (el.childElementCount < MARKETPLACE_GRID_MIN_CELLS) return false;
   let listings = 0;
@@ -1046,6 +1056,7 @@ function tooBigToBeAPost(container) {
 }
 
 function hidePost(container, reason, label, via) {
+  if (isMessengerPage()) return;
   if (isPostReason(reason)) container = wholePost(container);
   // Too big is not the end of it: a post-sized card may sit inside, around the
   // label - a landmark that wraps a little wider than the post it marks. Hide
@@ -1336,7 +1347,7 @@ function positionMarkerOver(card, media) {
 // Its own setting and nothing else: marking is most useful precisely when ads
 // are getting through, so it must not depend on the rules that hide them.
 function markerEnabled() {
-  return settings.showMarkers && !isMobileLayout();
+  return settings.showMarkers && !isMobileLayout() && !isMessengerPage();
 }
 
 document.addEventListener(

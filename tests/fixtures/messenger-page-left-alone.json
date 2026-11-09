@@ -1,0 +1,7 @@
+{
+  "expect": "visible",
+  "url": "https://www.facebook.com/messages/t/111",
+  "check": "[data-pane]",
+  "why": "Messenger at /messages is a chat, not a feed. A user reported the whole message section hidden there with only 'Sponsored posts' on; a conversation an advertiser starts carries a 'Sponsored' label of its own. Nothing in this extension is meant for a chat, so nothing runs on these pages.",
+  "card": "<div data-pane=\"1\" style=\"width:680px\"><div role=\"grid\" aria-label=\"Chats\" style=\"width:340px\"><div role=\"row\" style=\"width:340px;height:72px\"><a href=\"/messages/t/111\"><img style=\"width:56px;height:56px\"><span>Some Shop</span><span>Sponsored</span><span>Get 20% off your first order</span></a></div><div role=\"row\" style=\"width:340px;height:72px\"><a href=\"/messages/t/222\"><img style=\"width:56px;height:56px\"><span>A Friend</span><span>See you tomorrow</span></a></div></div><div style=\"width:340px;height:500px\"><div><img style=\"width:300px;height:300px;display:block\"></div><a href=\"https://l.facebook.com/l.php?u=someshop\"><span>someshop.com</span></a><div role=\"button\"><span>Shop now</span></div></div></div>"
+}

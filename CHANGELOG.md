@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.98 — testing build
+
+### Fixed
+
+- **The Messenger page could be hidden.** A user with only "Sponsored posts"
+  switched on reported that the whole message section at facebook.com/messages
+  disappeared. A conversation started by an advertiser carries its own
+  "Sponsored" label, and hiding it took the chat pane with it. The extension
+  now leaves the Messenger pages alone entirely: nothing is hidden there, and
+  the "This is an ad" buttons don't appear over photos in chats.
+
+### Verified
+
+95 automated tests pass. The new one, a chat list with a sponsored
+conversation, has its whole pane hidden on 1.1.97 and left alone now.
+
 ## 1.1.97
 
 ### Changed
