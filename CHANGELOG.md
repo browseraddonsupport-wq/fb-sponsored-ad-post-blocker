@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.1.99 — testing build
+
+### Fixed
+
+- **Ads with a comment shown under them stayed up for about 20 seconds.**
+  Facebook often previews a top comment beneath an ad. That comment's
+  timestamp links to the ad's own post page, and the extension took the link
+  as a sign of an ordinary post, so it waited for Facebook's "Ad" label, which
+  arrives about 20 seconds late. On a post with a shopping-style button
+  ("Shop now", "Learn more" and the like), links in the comments no longer
+  count, and the people commenting no longer count as who the post is about.
+  An ordinary post sharing a link has no such button, so its comments still
+  protect it as before.
+
+### Verified
+
+97 automated tests pass. Two are new, built from a live ad: the ad itself,
+which stays up on 1.1.98, and an ordinary shared link with the same comments
+under it, which stays visible.
+
 ## 1.1.98
 
 ### Fixed

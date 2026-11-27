@@ -2459,11 +2459,13 @@ function bylineCount(card) {
   // Friend follow Some Shop." - says who follows the poster, not who the post
   // is about. Counted, it made an ad four subjects, over the limit, and the
   // ad stood for the 20s until Facebook connected its label. Count from the
-  // heading on.
+  // heading on. Commenters are not what the post is about either; three
+  // previewed comments made an ad four subjects the same way.
   const heading = card.querySelector("h2, h3, h4");
   const subjects = new Set();
   for (const a of card.querySelectorAll("a[href]")) {
     if (heading && heading.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_PRECEDING) continue;
+    if (isCommentLink(a)) continue;
     const path = linkPath(a);
     if (!path || path === "/" || path === OUTBOUND_PATH) continue;
     // A story tile counts as a subject even though its path is three segments
@@ -2520,8 +2522,25 @@ function linkPath(a) {
   return href.replace(/^[a-z]+:\/\/[^/]*/i, "").split(/[?#]/)[0] || "/";
 }
 
+// A link in the comments previewed under a post: the commenter's name, and the
+// comment's timestamp, which links to the post's own page. Both carry the
+// comment's id.
+const COMMENT_LINK_RE = /[?&](reply_)?comment_id=/;
+
+function isCommentLink(a) {
+  return COMMENT_LINK_RE.test(a.getAttribute("href") || "");
+}
+
+// An ad with a top comment previewed under it carries /<page>/posts/<id> in
+// that comment's timestamp, and this veto took it for the post linking to
+// itself; the ad stood until Facebook connected its label 20s later (live,
+// 2026-11-27). On a card with an ad's call to action, a comment's link says
+// nothing about who posted. Without one the comment link still counts: a post
+// sharing a link may have no other link to itself on screen.
 function hasPermalink(card) {
+  const skipComments = hasAdCallToAction(card);
   for (const a of card.querySelectorAll("a[href]")) {
+    if (skipComments && isCommentLink(a)) continue;
     if (PERMALINK_RE.test(linkPath(a))) return true;
   }
   return false;
